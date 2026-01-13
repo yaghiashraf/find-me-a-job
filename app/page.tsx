@@ -14,9 +14,11 @@ export default function Home() {
           Smart matching for your next career move.
         </Typography>
         <Box sx={{ mt: 4 }}>
-          <Button variant="contained" size="large" component={Link} href="/jobs">
-            Browse Jobs
-          </Button>
+          <Link href="/jobs" passHref legacyBehavior>
+            <Button variant="contained" size="large">
+              Browse Jobs
+            </Button>
+          </Link>
         </Box>
       </Box>
     </Container>

@@ -22,7 +22,7 @@ export default async function JobsPage() {
       </Typography>
       <Grid container spacing={3}>
         {jobs.map((job) => (
-          <Grid item xs={12} sm={6} md={4} key={job.id}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={job.id}>
             <Card>
               <CardContent>
                 <Typography variant="h5" component="div">
