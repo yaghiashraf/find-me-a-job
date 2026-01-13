@@ -1,6 +1,6 @@
 import { prisma } from '../../lib/prisma';
 import Typography from '@mui/material/Typography';
-import { Box, Paper, TextField, Button } from '@mui/material';
+import { Box, Paper, TextField, Button, Container, Avatar, Divider } from '@mui/material';
 import { revalidatePath } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
@@ -12,7 +12,11 @@ export default async function ProfilePage() {
   });
 
   if (!user || !user.profile) {
-    return <Typography>User seeded data not found. Please run seed.</Typography>;
+    return (
+        <Container maxWidth="sm" sx={{ mt: 8 }}>
+             <Typography>User seeded data not found. Please run seed.</Typography>
+        </Container>
+    );
   }
 
   async function updateProfile(formData: FormData) {
@@ -30,30 +34,46 @@ export default async function ProfilePage() {
   }
 
   return (
-    <Box>
-      <Typography variant="h4" gutterBottom>My Profile</Typography>
-      <Paper sx={{ p: 3, maxWidth: 600 }}>
-        <Typography variant="h6">{user.name}</Typography>
-        <Typography color="textSecondary" gutterBottom>{user.email}</Typography>
-        
-        <form action={updateProfile} style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <Container maxWidth="md" sx={{ py: 6 }}>
+      <Paper elevation={0} variant="outlined" sx={{ p: 4, borderRadius: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', mb: 4 }}>
+            <Avatar sx={{ width: 80, height: 80, mr: 3, bgcolor: 'primary.main', fontSize: '2rem' }}>
+                {user.name.charAt(0)}
+            </Avatar>
+            <Box>
+                <Typography variant="h4" fontWeight="bold">{user.name}</Typography>
+                <Typography color="text.secondary">{user.email}</Typography>
+            </Box>
+        </Box>
+
+        <Divider sx={{ mb: 4 }} />
+
+        <Typography variant="h6" gutterBottom>Edit Profile</Typography>
+        <form action={updateProfile} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <TextField 
-                label="Headline" 
+                label="Professional Headline" 
                 name="headline" 
                 defaultValue={user.profile.headline || ''} 
                 fullWidth 
+                variant="outlined"
+                helperText="e.g. Senior Software Engineer"
             />
             <TextField 
-                label="Summary" 
+                label="About You" 
                 name="summary" 
                 defaultValue={user.profile.summary || ''} 
                 multiline 
-                rows={4} 
+                rows={6} 
                 fullWidth 
+                variant="outlined"
             />
-            <Button type="submit" variant="contained">Save Changes</Button>
+            <Box sx={{ display: 'flex', justifySelf: 'flex-end' }}>
+                <Button type="submit" variant="contained" size="large" sx={{ minWidth: 150 }}>
+                    Save Changes
+                </Button>
+            </Box>
         </form>
       </Paper>
-    </Box>
+    </Container>
   );
 }
