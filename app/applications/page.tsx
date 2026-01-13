@@ -2,6 +2,8 @@ import { prisma } from '../../lib/prisma';
 import Typography from '@mui/material/Typography';
 import { Box, List, ListItem, ListItemText, Paper } from '@mui/material';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ApplicationsPage() {
   const user = await prisma.user.findUnique({
     where: { email: 'demo@example.com' },

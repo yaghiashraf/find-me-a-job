@@ -3,6 +3,8 @@ import Typography from '@mui/material/Typography';
 import { Box, Paper, TextField, Button } from '@mui/material';
 import { revalidatePath } from 'next/cache';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ProfilePage() {
   const user = await prisma.user.findUnique({
     where: { email: 'demo@example.com' },
